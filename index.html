@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>慢慢长大 · 安心陪伴小站</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+  </div>
+
+  <div class="app-shell">
+    <!-- 顶部轻柔栏 -->
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true">✿</span>
+        <div>
+          <div class="brand-title" id="siteTitle">慢慢长大 · 安心陪伴小站</div>
+          <div class="brand-date" id="todayDateText">今天也是安心的一天</div>
+        </div>
+      </div>
+      <button type="button" class="breath-trigger" id="openBreathBtn" aria-label="深呼吸放松">
+        <span class="breath-icon">🌿</span>
+        <span>放轻松</span>
+      </button>
+    </header>
+
+    <!-- 主内容区域 -->
+    <main class="main-content" id="mainContent">
+      <!-- ==================== TAB 1: 今日陪伴 ==================== -->
+      <section class="tab-panel active" id="panel-home" data-tab="home">
+        <!-- 暖心欢迎卡 + 孕周进度 -->
+        <article class="hero-card">
+          <div class="hero-pill" id="trimesterPill">孕早期 · 稳稳前行中</div>
+          <h1 class="hero-greeting" id="heroGreeting">别紧张，宝宝正在稳稳地长大</h1>
+          <p class="hero-sub" id="heroSubNote"></p>
+
+          <div class="week-summary">
+            <div class="week-main">
+              <div class="week-label">当前推算孕周</div>
+              <div class="week-number" id="currentWeekDisplay">8 周 + 3 天</div>
+            </div>
+            <div class="week-countdown">
+              <div class="week-label">距离见面还有</div>
+              <div class="countdown-number" id="daysLeftDisplay">约 221 天</div>
+            </div>
+          </div>
+
+          <div class="progress-wrap">
+            <div class="progress-track">
+              <div class="progress-fill" id="pregnancyProgressFill" style="width: 21%;"></div>
+            </div>
+            <div class="progress-meta">
+              <span id="progressPercentText">已完成 21%</span>
+              <span id="eddText">推算预产期：2027年7月24日</span>
+            </div>
+          </div>
+          <p class="hero-footnote" id="eddNoteText"></p>
+        </article>
+
+        <!-- 宝宝本周成长陪伴卡（可切换查看其他孕周） -->
+        <article class="card baby-card">
+          <div class="card-header-row">
+            <div>
+              <span class="section-eyebrow">宝宝成长陪伴</span>
+              <h2 class="card-title" id="babyWeekTitle">第 8 周的小宝贝</h2>
+            </div>
+            <div class="week-stepper" aria-label="切换查看孕周">
+              <button type="button" class="step-btn" id="prevWeekBtn" title="上一阶段">‹</button>
+              <button type="button" class="step-today-btn" id="resetWeekBtn">本周</button>
+              <button type="button" class="step-btn" id="nextWeekBtn" title="下一阶段">›</button>
+            </div>
+          </div>
+
+          <div class="baby-fruit-banner">
+            <div class="fruit-badge" id="babyEmoji">🍓</div>
+            <div class="fruit-info">
+              <div class="fruit-headline">现在大约像 <strong id="babyFruit">一颗小覆盆子</strong></div>
+              <div class="fruit-size" id="babySizeText">胚芽约 1.7cm</div>
+            </div>
+          </div>
+
+          <div class="soft-block">
+            <div class="soft-block-title">💛 宝宝这周正在做什么</div>
+            <p id="babyDoingText"></p>
+          </div>
+
+          <div class="soft-block calm-block">
+            <div class="soft-block-title">☁️ 妈妈身体的小变化（都很正常哦）</div>
+            <p id="momBodyText"></p>
+          </div>
+
+          <div class="tips-block">
+            <div class="soft-block-title">✨ 这周轻松做好这几件小事</div>
+            <ul class="gentle-list" id="weeklyTipsList"></ul>
+          </div>
+        </article>
+
+        <!-- 快捷安心入口 -->
+        <article class="card quick-banner">
+          <div class="quick-banner-left">
+            <div class="quick-badge">最新 B 超定心丸</div>
+            <h3>12月14日：胎心清晰，胚芽长到 17mm！</h3>
+            <p>15 天内小胚芽长大了 8 倍多，一切稳稳当当。</p>
+          </div>
+          <button type="button" class="soft-link-btn" data-jump-tab="checkups">
+            看产检档案 →
+          </button>
+        </article>
+
+        <!-- 下一站产检预告 -->
+        <article class="card next-stop-card" id="homeNextStopCard">
+          <!-- JS 渲染下一站产检 -->
+        </article>
+
+        <!-- 焦虑退散快捷卡 -->
+        <article class="card quick-faq-card">
+          <div class="card-header-row">
+            <div>
+              <span class="section-eyebrow">专门写给你的安心问答</span>
+              <h2 class="card-title">最近最让人纠结的 3 件事</h2>
+            </div>
+            <button type="button" class="text-link-btn" data-jump-tab="faq" data-faqtab="qa">全部百科 →</button>
+          </div>
+          <div class="mini-faq-list" id="homeFeaturedFaq"></div>
+          <button type="button" class="food-shortcut-bar" data-jump-tab="faq" data-faqtab="food">
+            <span>🍲 不确定某样东西能不能吃？点这里温柔速查</span>
+            <span class="food-shortcut-arrow">→</span>
+          </button>
+        </article>
+      </section>
+
+      <!-- ==================== TAB 2: 产检日程与记录 ==================== -->
+      <section class="tab-panel" id="panel-checkups" data-tab="checkups">
+        <div class="panel-intro">
+          <h2>产检安心档案 & 后续路线图</h2>
+          <p>把复杂的报告翻译成大白话，也把后面的检查提前讲清楚，心里有底就不慌啦。</p>
+        </div>
+
+        <!-- 子切换：后续产检日程 / 前三次安心记录 -->
+        <div class="segmented-control" role="tablist" aria-label="产检视图切换">
+          <button type="button" class="seg-btn active" data-subtab="schedule">后续产检日程</button>
+          <button type="button" class="seg-btn" data-subtab="history">已完成的 3 次检查</button>
+        </div>
+
+        <!-- 子面板 A：后续产检路线图（重点功能） -->
+        <div class="sub-panel active" id="subpanel-schedule">
+          <div class="schedule-list" id="scheduleList"></div>
+        </div>
+
+        <!-- 子面板 B：前三次产检记录 + 15天成长对比 -->
+        <div class="sub-panel" id="subpanel-history">
+          <article class="card growth-card" id="growthCompareCard"></article>
+          <div class="history-timeline" id="historyTimeline"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: 安心百科（焦虑退散 & 能不能吃） ==================== -->
+      <section class="tab-panel" id="panel-faq" data-tab="faq">
+        <div class="panel-intro">
+          <h2>安心小百科 · 焦虑退散</h2>
+          <p>别去搜吓人的帖子啦，这里用温柔、科学的话告诉你：哪些是正常的，吃饭怎么选最安心。</p>
+        </div>
+
+        <!-- 子切换：焦虑退散问答 / 能不能吃速查 -->
+        <div class="segmented-control" role="tablist" aria-label="百科视图切换">
+          <button type="button" class="seg-btn faq-seg-btn active" data-faqtab="qa">焦虑退散问答</button>
+          <button type="button" class="seg-btn faq-seg-btn" data-faqtab="food">能不能吃速查</button>
+        </div>
+
+        <!-- 子面板 A：焦虑退散问答 -->
+        <div class="faq-sub-panel active" id="faqpanel-qa">
+          <div class="calm-callout">
+            <div>
+              <strong>如果此刻心里有点紧张？</strong>
+              <p>先停下来深呼吸 3 次，把肩膀放下来。</p>
+            </div>
+            <button type="button" class="soft-pill-btn" id="faqBreathBtn">开始深呼吸</button>
+          </div>
+
+          <div class="filter-chips" id="faqCategoryChips"></div>
+          <div class="faq-list" id="faqList"></div>
+        </div>
+
+        <!-- 子面板 B：能不能吃温柔速查 -->
+        <div class="faq-sub-panel" id="faqpanel-food">
+          <div class="food-reassure-banner" id="foodGuideNoteText"></div>
+
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input
+              type="search"
+              id="foodSearchInput"
+              placeholder="搜食物，比如：生腌、牛肉、螃蟹、工夫茶、桂圆…"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="filter-chips" id="foodLevelChips"></div>
+          <div class="food-list" id="foodList"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: 准备清单 ==================== -->
+      <section class="tab-panel" id="panel-checklist" data-tab="checklist">
+        <div class="panel-intro">
+          <h2>孕期 & 待产准备清单</h2>
+          <p>按阶段慢慢准备，点一下就能打勾（会自动保存在当前手机/电脑里），一点都不用赶。</p>
+        </div>
+
+        <article class="card checklist-summary-card">
+          <div class="checklist-summary-top">
+            <span class="checklist-summary-label">准备进度</span>
+            <strong id="checklistProgressText">已完成 0 / 13 项</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill calm-fill" id="checklistProgressFill" style="width: 0%;"></div>
+          </div>
+        </article>
+
+        <div class="checklist-groups" id="checklistGroups"></div>
+      </section>
+
+      <!-- 页面底部温和免责声明 -->
+      <footer class="gentle-footer">
+        <p id="disclaimerText"></p>
+      </footer>
+    </main>
+
+    <!-- 底部固定导航栏 -->
+    <nav class="bottom-nav" aria-label="主导航">
+      <button type="button" class="nav-item active" data-tab="home">
+        <span class="nav-icon">🌤️</span>
+        <span class="nav-label">今日陪伴</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="checkups">
+        <span class="nav-icon">🗓️</span>
+        <span class="nav-label">产检日程</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="faq">
+        <span class="nav-icon">🤍</span>
+        <span class="nav-label">安心百科</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="checklist">
+        <span class="nav-icon">🧺</span>
+        <span class="nav-label">准备清单</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- 深呼吸放松弹窗 -->
+  <div class="modal-backdrop" id="breathModal" hidden>
+    <div class="breath-sheet" role="dialog" aria-modal="true" aria-labelledby="breathTitle">
+      <button type="button" class="close-modal-btn" id="closeBreathBtn" aria-label="关闭">✕</button>
+      <div class="breath-eyebrow">一分钟放轻松</div>
+      <h3 id="breathTitle">跟着光圈慢慢呼吸</h3>
+      <p class="breath-desc">轻轻把手放在小肚子上，放松肩膀和下巴</p>
+
+      <div class="breath-visual">
+        <div class="breath-ring" id="breathRing">
+          <span class="breath-phase" id="breathPhaseText">准备开始</span>
+          <span class="breath-timer" id="breathTimerText">4 · 4 · 6</span>
+        </div>
+      </div>
+
+      <p class="breath-affirmation" id="breathAffirmation">宝宝很安全，你已经做得非常好了。</p>
+      <button type="button" class="primary-soft-btn" id="toggleBreathRunBtn">开始 3 轮深呼吸</button>
+    </div>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
